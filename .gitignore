@@ -10,24 +10,37 @@ venv/
 htmlcov/
 *.egg-info/
 
-# Angular and Node.js
+# Angular / Node.js
 node_modules/
 dist/
 .angular/
 coverage/
 
-# IDE
-.idea/
-.vscode/
-
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+!.env.test.example
+
+# IDE
+.idea/
+.vscode/
 
 # Operating system
-Thumbs.db
 .DS_Store
+Thumbs.db
 
 # Logs
 *.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Collector data
+collector/screenshots/
+collector/raw_data/
+collector/exports/
