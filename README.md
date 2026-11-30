@@ -6,6 +6,10 @@ The idea behind the project is to bring player statistics, event tracking and ga
 
 The project is currently in active development.
 
+<img width="990" height="627" alt="image" src="https://github.com/user-attachments/assets/86cd065f-6858-4b68-a3d0-e360bdc2ec99" />
+
+<img width="777" height="952" alt="image" src="https://github.com/user-attachments/assets/6d1c0d1b-c8ec-4df3-a127-6245a366878f" />
+
 ## Features
 
 ### Player & Kingdom Statistics
@@ -28,6 +32,9 @@ The project is currently in active development.
 - Personal knight management
 - Purchase tracking and custom resource notes
 
+  <img width="1155" height="936" alt="image" src="https://github.com/user-attachments/assets/b14770b2-3aad-4bf8-97d3-04723c613a2c" />
+
+
 ### Game Tools
 
 - Knight power and talent calculators
@@ -38,6 +45,8 @@ The project is currently in active development.
 - Alliance chessboard planner
 - Game reference guide
 
+<img width="960" height="867" alt="image" src="https://github.com/user-attachments/assets/07372b09-1c9a-4255-a4c5-392d035a166d" />
+
 ### Data Import
 
 - CSV, Excel and JSON import
@@ -45,12 +54,16 @@ The project is currently in active development.
 - Manual review and correction of extracted values
 - Creation of missing player and knight records during screenshot import
 
+  <img width="777" height="942" alt="image" src="https://github.com/user-attachments/assets/ba92d86c-9200-417b-a149-62ca27c38021" />
+
+
 ### Interface
 
 - Responsive desktop and mobile layout
 - Dark and light themes
 - Public feedback board
 - Francis, a small interactive pixel pirate
+<img width="947" height="617" alt="image" src="https://github.com/user-attachments/assets/8272b454-11e9-4f35-871e-86677cc8175d" />
 
 ## Tech Stack
 
@@ -214,11 +227,3 @@ npm.cmd run build
 
 GitHub Actions is used to automate backend testing, frontend testing and build verification.
 
-## Development Status
-
-CrownMetrics is currently a development project and is not intended for production use yet.
-
-Some game formulas and reward tables
-Equipment calculator, lover planner and original-image chess planner. Map grid is estimated, not verified cell by cell. Map saved locally. Relations 3–6 full totals only; 7th levels 1–225 transcribed, not independently verified. Bonuses and invitation equivalence assumptions. No database migration. Angular build not run.
-
-V9.3: Event stamina planner, 23 variants, daily Gold purchase limits and regeneration estimates. No database changes.
