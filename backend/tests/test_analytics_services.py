@@ -99,7 +99,8 @@ def test_player_ranking(data):
 def test_knight_ranking(data):
     service = RankingService(data[0], data[2], data[1], data[3])
     assert service.knight_ranking("attributes_per_talent")[0].value == 200
-    assert service.knight_ranking() == []
+    assert service.knight_ranking()[0].value == 2000
+    assert service.knight_ranking("knight_power") == []
 
 
 def test_compare_players(data):

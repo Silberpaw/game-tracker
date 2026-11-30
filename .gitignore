@@ -44,3 +44,18 @@ Thumbs.db
 collector/screenshots/
 collector/raw_data/
 collector/exports/
+
+# Local environment and generated files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.angular/
+dist/
+*.pyc
+*.log

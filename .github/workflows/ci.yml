@@ -1,0 +1,42 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: game_tracker_app
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: game_tracker_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.txt
+      - run: |
+          printf 'DB_NAME=game_tracker_test\nDB_USER=game_tracker_app\nDB_PASSWORD=ci_only\n' > .env.test
+          cp .env.test .env
+          python -m alembic upgrade head
+          python -m alembic check
+          python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --watch=false

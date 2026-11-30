@@ -23,3 +23,9 @@ def health_check():
         "status": "online",
         "version": "0.1.0"
     }
+
+from app.api.routes import router
+app.include_router(router)
+
+from app.api.companion import router as companion_router
+app.include_router(companion_router)

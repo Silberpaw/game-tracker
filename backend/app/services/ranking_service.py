@@ -35,7 +35,7 @@ class RankingService:
                 values.append((player.player_id, snapshot.state_power))
         return rank_values(values)
 
-    def knight_ranking(self, metric="knight_power", knight_id=None, server_id=None):
+    def knight_ranking(self, metric="total_attributes", knight_id=None, server_id=None):
         if metric not in ("knight_power", "total_talents", "total_attributes", "attributes_per_talent"):
             raise ValueError("Unsupported metric")
         owned = self.ownership.get_all() if knight_id is None else self.ownership.find_by_knight(knight_id)

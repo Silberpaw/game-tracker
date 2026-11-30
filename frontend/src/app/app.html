@@ -1,344 +1,61 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-<style>
-  :host {
-    --bright-blue: oklch(51.01% 0.274 263.83);
-    --electric-violet: oklch(53.18% 0.28 296.97);
-    --french-violet: oklch(47.66% 0.246 305.88);
-    --vivid-pink: oklch(69.02% 0.277 332.77);
-    --hot-red: oklch(61.42% 0.238 15.34);
-    --orange-red: oklch(63.32% 0.24 31.68);
-
-    --gray-900: oklch(19.37% 0.006 300.98);
-    --gray-700: oklch(36.98% 0.014 302.71);
-    --gray-400: oklch(70.9% 0.015 304.04);
-
-    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
-      180deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
-
-    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
-      90deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
-
-    --pill-accent: var(--bright-blue);
-
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    display: block;
-    height: 100dvh;
-  }
-
-  h1 {
-    font-size: 3.125rem;
-    color: var(--gray-900);
-    font-weight: 500;
-    line-height: 100%;
-    letter-spacing: -0.125rem;
-    margin: 0;
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-  }
-
-  p {
-    margin: 0;
-    color: var(--gray-700);
-  }
-
-  main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
-  }
-
-  .angular-logo {
-    max-width: 9.2rem;
-  }
-
-  .content {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    max-width: 700px;
-    margin-bottom: 3rem;
-  }
-
-  .content h1 {
-    margin-top: 1.75rem;
-  }
-
-  .content p {
-    margin-top: 1.5rem;
-  }
-
-  .divider {
-    width: 1px;
-    background: var(--red-to-pink-to-purple-vertical-gradient);
-    margin-inline: 0.5rem;
-  }
-
-  .pill-group {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-
-  .pill {
-    display: flex;
-    align-items: center;
-    --pill-accent: var(--bright-blue);
-    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
-    color: var(--pill-accent);
-    padding-inline: 0.75rem;
-    padding-block: 0.375rem;
-    border-radius: 2.75rem;
-    border: 0;
-    transition: background 0.3s ease;
-    font-family: var(--inter-font);
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.4rem;
-    letter-spacing: -0.00875rem;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pill:hover {
-    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
-  }
-
-  .pill-group .pill:nth-child(6n + 1) {
-    --pill-accent: var(--bright-blue);
-  }
-  .pill-group .pill:nth-child(6n + 2) {
-    --pill-accent: var(--electric-violet);
-  }
-  .pill-group .pill:nth-child(6n + 3) {
-    --pill-accent: var(--french-violet);
-  }
-
-  .pill-group .pill:nth-child(6n + 4),
-  .pill-group .pill:nth-child(6n + 5),
-  .pill-group .pill:nth-child(6n + 6) {
-    --pill-accent: var(--hot-red);
-  }
-
-  .pill-group svg {
-    margin-inline-start: 0.25rem;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 0.73rem;
-    margin-top: 1.5rem;
-  }
-
-  .social-links path {
-    transition: fill 0.3s ease;
-    fill: var(--gray-400);
-  }
-
-  .social-links a:hover svg path {
-    fill: var(--gray-900);
-  }
-
-  @media screen and (max-width: 650px) {
-    .content {
-      flex-direction: column;
-      width: max-content;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background: var(--red-to-pink-to-purple-horizontal-gradient);
-      margin-block: 1.5rem;
-    }
-  }
-</style>
-
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 982 239"
-        fill="none"
-        class="angular-logo"
-      >
-        <g clip-path="url(#a)">
-          <path
-            fill="url(#b)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-          <path
-            fill="url(#c)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-        </g>
-        <defs>
-          <radialGradient
-            id="c"
-            cx="0"
-            cy="0"
-            r="1"
-            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#FF41F8" />
-            <stop offset=".707" stop-color="#FF41F8" stop-opacity=".5" />
-            <stop offset="1" stop-color="#FF41F8" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient
-            id="b"
-            x1="0"
-            x2="982"
-            y1="192"
-            y2="192"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#F0060B" />
-            <stop offset="0" stop-color="#F0070C" />
-            <stop offset=".526" stop-color="#CC26D5" />
-            <stop offset="1" stop-color="#7702FF" />
-          </linearGradient>
-          <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
-        </defs>
-      </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="pill-group">
-        @for (item of [
-          { title: 'Explore the Docs', link: 'https://angular.dev' },
-          { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-          { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-          { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-          { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-          { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-          <a
-            class="pill"
-            [href]="item.link"
-            target="_blank"
-            rel="noopener"
-          >
-            <span>{{ item.title }}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="14"
-              viewBox="0 -960 960 960"
-              width="14"
-              fill="currentColor"
-            >
-              <path
-                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
-              />
-            </svg>
-          </a>
-        }
-      </div>
-      <div class="social-links">
-        <a
-          href="https://github.com/angular/angular"
-          aria-label="Github"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="25"
-            height="24"
-            viewBox="0 0 25 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Github"
-          >
-            <path
-              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://x.com/angular"
-          aria-label="X"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="X"
-          >
-            <path
-              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://www.youtube.com/channel/UCbn1OgGei-DV7aSRo_HaAiw"
-          aria-label="Youtube"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="29"
-            height="20"
-            viewBox="0 0 29 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Youtube"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M27.4896 1.52422C27.9301 1.96749 28.2463 2.51866 28.4068 3.12258C29.0004 5.35161 29.0004 10 29.0004 10C29.0004 10 29.0004 14.6484 28.4068 16.8774C28.2463 17.4813 27.9301 18.0325 27.4896 18.4758C27.0492 18.9191 26.5 19.2389 25.8972 19.4032C23.6778 20 14.8068 20 14.8068 20C14.8068 20 5.93586 20 3.71651 19.4032C3.11363 19.2389 2.56449 18.9191 2.12405 18.4758C1.68361 18.0325 1.36732 17.4813 1.20683 16.8774C0.613281 14.6484 0.613281 10 0.613281 10C0.613281 10 0.613281 5.35161 1.20683 3.12258C1.36732 2.51866 1.68361 1.96749 2.12405 1.52422C2.56449 1.08095 3.11363 0.76113 3.71651 0.596774C5.93586 0 14.8068 0 14.8068 0C14.8068 0 23.6778 0 25.8972 0.596774C26.5 0.76113 27.0492 1.08095 27.4896 1.52422ZM19.3229 10L11.9036 5.77905V14.221L19.3229 10Z"
-            />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</main>
-
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-
-<router-outlet />
+<div class="shell" [class.dark]="dark()"><header><div class="brand">♜ <span>CrownMetrics</span></div><small>KINGDOM INTELLIGENCE · V9.3</small><button class="mobile-toggle" (click)="mobileMenu=!mobileMenu" aria-label="Toggle navigation">☰</button><button class="theme" (click)="toggleTheme()" [attr.aria-pressed]="dark()">{{dark()?'☀ Light mode':'☾ Dark mode'}}</button></header>
+<div class="layout"><nav [class.mobile-open]="mobileMenu">@for(g of groups; track g.name){<div class="nav-group">{{g.name}}</div>@for(p of g.pages; track p){<button [class.active]="page()===p" (click)="navigate(p)"><span class="nav-icon" aria-hidden="true">{{icons[p]}}</span>{{p}}</button>}}</nav>
+<main><div class="eyebrow">KINGDOM INTELLIGENCE</div><h1>{{page()}}</h1>
+@if(error()){<p role="alert" class="error">{{error()}}</p>} @if(loading()){<p>Loading…</p>}
+@if(['Servers','Alliances','Players','Knights','Player rankings','Knight rankings'].includes(page())){<label class="group-filter">Server group <select [(ngModel)]="serverGroupFilter" (ngModelChange)="pageIndex.set(0)"><option value="">All groups</option>@for(g of serverGroups;track g){<option>{{g}}</option>}</select></label>}
+@if(page()==='Dashboard'){<div class="cards"><article><small>Registered servers</small><h2>{{servers().length}}</h2></article><article><small>Knight types</small><h2>{{knights().length}}</h2></article><article><small>Ranked players</small><h2>{{rows().length}}</h2></article></div><section class="welcome"><div><small>YOUR KINGDOM AT A GLANCE</small><h2>State power leaderboard</h2><p>Explore the latest recorded player observations.</p></div><button (click)="navigate('Player rankings')">Explore rankings →</button></section>}
+@if(page()==='Players'){<p class="description">Explore tracked players across all kingdoms.</p><div class="cards"><article><small>Tracked players</small><h2>{{rows().length}}</h2></article><article><small>Registered servers</small><h2>{{servers().length}}</h2></article><article><small>Players with observations</small><h2>{{observedCount()}}</h2></article></div><div class="filters"><select aria-label="Server" [(ngModel)]="server" (ngModelChange)="allianceFilter='';pageIndex.set(0)"><option value="">All servers</option>@for(s of servers();track s.server_id){<option [value]="s.server_id">{{s.name}}</option>}</select><select aria-label="Alliance" [(ngModel)]="allianceFilter" (ngModelChange)="pageIndex.set(0)"><option value="">All alliances</option>@for(t of allianceTags();track t){<option [value]="t">{{t}}</option>}</select></div>}
+@if(page().includes('rankings') || page()==='Dashboard'){<div class="filters"><select aria-label="Server" [(ngModel)]="server" (ngModelChange)="refresh()"><option value="">All servers</option>@for(s of servers();track s.server_id){<option [value]="s.server_id">{{s.name}} · {{s.region}}</option>}</select>@if(page()==='Knight rankings'){<select aria-label="Knight" [(ngModel)]="knight" (ngModelChange)="refresh()"><option value="">All knights</option>@for(k of knights();track k.knight_id){<option [value]="k.knight_id">{{k.name}}</option>}</select><select aria-label="Metric" [(ngModel)]="metric" (ngModelChange)="refresh()">@for(m of metrics;track m){<option [value]="m">{{metricLabel(m)}}</option>}</select>}</div><p class="muted">Latest available observations; dates may differ.</p>}
+@if(['Dashboard','Players','Knights','Player rankings','Knight rankings'].includes(page())){<div class="filters"><input aria-label="Filter table" placeholder="Filter results…" [ngModel]="tableQuery()" (ngModelChange)="tableQuery.set($event);pageIndex.set(0)"><span class="muted">{{visibleRows().length}} results</span><button class="primary" (click)="exportCsv()">Export CSV</button></div><div class="tablewrap"><table><thead><tr>@for(col of [{key:page()==='Players'?'vip_level':'rank',label:page()==='Players'?'VIP':'Rank'},{key:'name',label:'Name'},{key:'player',label:'Owner / alliance'},{key:'server',label:'Server'},{key:'value',label:page()==='Players'?'State power':page()==='Knights'?'Total attributes':page()==='Knight rankings'?metricLabel(metric):'State power'},{key:'recorded_at',label:'Observed'}];track col.key){<th><button class="sort" (click)="sort(col.key)">{{col.label}} {{sortKey()===col.key?(descending()?'↓':'↑'):'↕'}}</button></th>}</tr></thead><tbody>@for(r of pagedRows();track r.player_knight_id || r.player_id){<tr><td>{{(page()==='Players'?r.vip_level:r.rank) ?? '—'}}</td><td><button class="link" (click)="open(r)">{{r.name}}</button></td><td>{{r.player || r.alliance || '—'}}</td><td>{{r.server}}</td><td><span [title]="format(r.value)">{{compact(r.value)}}</span></td><td>{{r.recorded_at | date:'mediumDate'}}</td></tr>}@empty{<tr><td colspan="6">No records available.</td></tr>}</tbody></table></div><div class="pager"><button [disabled]="pageIndex()===0" (click)="pageIndex.update(prevPage)">Previous</button><span>Page {{pageIndex()+1}} / {{pageCount()}}</span><button [disabled]="pageIndex()+1>=pageCount()" (click)="pageIndex.update(nextPage)">Next</button></div>}
+@if(profile();as p){<h2>{{p.player?.name || p.knight?.name}}</h2><p>{{p.player?.server || p.knight?.server}} · {{p.knight?.player || p.player?.alliance}}</p><div class="cards"><article><small>{{p.player?'Latest state power':metricLabel(profileMetric)}}</small><h2>{{format(p.latest?.state_power ?? p.latest?.[profileMetric])}}</h2></article><article><small>Growth</small><h2>{{format(p.growth?.absolute ?? p.growth?.[profileMetric]?.absolute)}}</h2></article><article><small>Growth %</small><h2>{{format(p.growth?.percent ?? p.growth?.[profileMetric]?.percent)}}</h2></article></div><h2>History</h2>@if(p.knight){<select aria-label="Profile metric" [(ngModel)]="profileMetric" (ngModelChange)="chartHover.set('')"><option value="total_attributes">Total attributes</option><option value="knight_power">Knight power</option><option value="total_talents">Total talents</option></select>}@if(p.history?.length){<div class="chart"><svg viewBox="0 0 600 175" role="img" aria-label="Metric history, scaled to observed minimum and maximum"><path d="M20 25H580 M20 87H580 M20 150H580" class="gridlines"/><polyline [attr.points]="chartPoints(p.history,p.player?'state_power':profileMetric)" class="trend"/>@for(d of chartDots(p.history,p.player?'state_power':profileMetric);track $index){<circle class="chart-point" [attr.cx]="d.x" [attr.cy]="d.y" r="4" tabindex="0" (mouseenter)="chartHover.set(d.label)" (focus)="chartHover.set(d.label)"><title>{{d.label}}</title></circle>}</svg><p>{{chartHover()}}</p><small>Observed metric · relative scale · chronological time</small></div>}@for(h of p.history;track h.snapshot_id){<div class="history"><span>{{h.recorded_at | date:'mediumDate'}}</span><div class="track"><div [style.width.%]="bar(h.state_power ?? h[profileMetric] ?? 0,p.history,p.player?'state_power':profileMetric)"></div></div><span>{{format(h.state_power ?? h[profileMetric])}}</span></div>}@empty{<p>No observations.</p>}@if(p.knights){<h2>Owned knights</h2>@for(k of p.knights;track k.player_knight_id){<button class="link" (click)="open(k)">{{k.name}}</button>}}@if(p.knight){<section class="attribute-panel"><div class="attribute-heading"><div><small>KNIGHT ANALYTICS</small><h2>Attribute distribution</h2></div><select aria-label="Attribute display" [(ngModel)]="attributeMode"><option value="absolute">Absolute values</option><option value="percent">Percentage</option></select></div>@if(completeAttributes(p.latest)){<div class="attribute-layout"><div class="attribute-ring" [style.background]="attributeRing(p.latest)"><div><strong>{{compact(attributeSum(p.latest))}}</strong><small>Attribute sum</small></div></div><div class="attribute-bars">@for(a of attributeParts(p.latest);track a.key){<div><div class="attribute-label"><span><i [style.background]="a.color"></i>{{a.name}}</span><strong>{{attributeMode==='absolute'?format(a.value):format(attributeShare(p.latest,a.value))+'%'}}</strong></div><div class="attribute-track"><div [style.background]="a.color" [style.width.%]="attributeShare(p.latest,a.value)"></div></div></div>}</div></div>}@else{<p>Incomplete observation. Distribution is hidden until all four attributes are recorded.</p>@for(a of attributeParts(p.latest);track a.key){<p>{{a.name}}: {{format(a.value)}}</p>}}</section><h2>Latest knight metrics</h2><p>Observation: {{p.latest?.recorded_at | date:"medium"}} · — means not recorded</p><div class="cards"><article><small>Level</small><h2>{{format(p.latest?.level)}}</h2></article><article><small>Total attributes</small><h2>{{format(p.latest?.total_attributes)}}</h2></article><article><small>Knight power</small><h2>{{format(p.latest?.knight_power)}}</h2></article><article><small>Total talents</small><h2>{{format(p.latest?.total_talents)}}</h2></article><article><small>Strength</small><h2>{{format(p.latest?.strength_attributes)}}</h2></article><article><small>Intellect</small><h2>{{format(p.latest?.intellect_attributes)}}</h2></article><article><small>Leadership</small><h2>{{format(p.latest?.leadership_attributes)}}</h2></article><article><small>Charisma</small><h2>{{format(p.latest?.charisma_attributes)}}</h2></article><article><small>Attributes per talent</small><h2>{{format(p.attributes_per_talent)}}</h2></article></div>}}
+@if(page()==='Compare'){<div class="filters"><select aria-label="Comparison type" [(ngModel)]="comparisonType" (ngModelChange)="navigate('Compare')"><option value="players">Players</option><option value="knights">Knights</option></select>@if(comparisonType==='knights'){<select aria-label="Comparison metric" [(ngModel)]="metric">@for(m of metrics;track m){<option [value]="m">{{metricLabel(m)}}</option>}</select>}</div><div class="choices">@for(r of rows();track r.player_knight_id || r.player_id){<label><input type="checkbox" [checked]="selected().includes(r.player_knight_id || r.player_id)" (change)="toggle(r.player_knight_id || r.player_id)">{{r.name}} {{r.player || r.server}}</label>}</div><button [disabled]="selected().length<2" (click)="compare()">Compare selected</button>@if(result();as entries){<table><thead><tr><th>Name</th><th>Value</th><th>Observed</th></tr></thead><tbody>@for(r of entries;track r.entity_id){<tr><td>{{r.name}} {{r.player || ''}}</td><td>{{format(r.value)}}</td><td>{{r.recorded_at | date:'mediumDate'}}</td></tr>}</tbody></table>}}
+@if(page()==='Game guide'){<section class="welcome"><div><small>REFERENCE LIBRARY</small><h2>King's Choice companion</h2><p>Recovered from earlier bot notes. Calendar and evolution order are not verified for the current game version.</p></div></section><h2>Knight encounter calendar</h2><div class="guide-grid">@for(month of encounterMonths;track month;let i=$index){<article><small>{{month}}</small><h2>{{encounterKnights[i]}}</h2></article>}</div><h2>Mount evolution</h2><div class="mount-path">@for(stage of mountStages;track stage;let i=$index){<article><small>Stage {{i+1}}</small><h2>{{stage}}</h2></article>}</div><h2>Event aura reference</h2><article><p>Aura types: Sword, Helmet, Wax Seal, Crown, Book, Shield. Royal Racing: Bison / Goat ×2, Elephant ×5.</p></article>}
+@if(page()==='Growth planner'){<section class="welcome"><div><small>WHAT-IF ANALYSIS</small><h2>Plan your next upgrade</h2><p>Compare current and target values using the bot formulas. Estimates, not recorded observations.</p></div></section><div class="planner-layout"><article class="calc">@for(f of planFields;track f.key){<label>{{f.label}}<input type="number" min="0" step="1" [(ngModel)]="plan[f.key]"></label>}</article><div>@if(validPlan()){<div class="cards">@for(item of [{name:'Talent bonus (with uplift)',before:talentAt(plan.current),after:talentAt(plan.target)},{name:'Knight power',before:powerAt(plan.current),after:powerAt(plan.target)},{name:'Ballroom points',before:loverAt(plan.charm,true),after:loverAt(plan.targetCharm,true)},{name:'Greetings points',before:loverAt(plan.charm,false),after:loverAt(plan.targetCharm,false)}];track item.name){<article><small>{{item.name}}</small><h2>+{{compact(item.after-item.before)}}</h2><p>{{format(item.before)}} → {{format(item.after)}}</p><div class="attribute-track"><div [style.width.%]="100*item.before/(item.after||1)"></div></div><small>Current share of target</small></article>}</div>}@else{<p class="error">Enter valid nonnegative values and targets at least as large as current values.</p>}</div></div><p>Talent stars are used for both example calculations; enter strength talent stars for a knight-power estimate. The uplift is a user-defined multiplier, not a verified aura stacking rule.</p>}
+@if(page()==='Calculators'){<form (ngSubmit)="calculate()" class="calc">@for(f of fields;track f){<label>{{f.replaceAll('_',' ')}}<input type="number" [min]="f==='level'?1:0" step="1" required [name]="f" [(ngModel)]="calc[f]"></label>}<button type="submit">Calculate</button></form>@if(result();as r){<div class="cards"><article><small>Knight power</small><h2>{{format(r.knight_power)}}</h2></article><article><small>Talent bonus</small><h2>{{format(r.talent_bonus)}}</h2></article><article><small>Ballroom</small><h2>{{format(r.ballroom)}}</h2></article><article><small>Greetings</small><h2>{{format(r.greetings)}}</h2></article></div>}}
+@if(page()==='Servers' || page()==='Alliances'){<div class="filters"><input aria-label="Filter directory" placeholder="Filter directory…" [ngModel]="tableQuery()" (ngModelChange)="tableQuery.set($event);pageIndex.set(0)"></div><div class="cards">@for(r of visibleRows();track r.alliance_id || r.server_id){<article><small>{{r.region || r.tag}} · {{serverGroup(r)}}</small><h2>{{r.name}}</h2>@if(r.alliance_id){<p>Server: {{serverName(r.server_id)}}</p>}</article>}@empty{<p>No records available.</p>}</div>}
+@if(page()==='Data import'){<article class="management"><h2>Screenshot OCR (beta)</h2><p>Upload up to 10 PNG/JPEG files. Review every value; rankings are not parsed automatically. Confirm server, player and knight. Missing records are created on save.</p><input type="file" multiple accept="image/png,image/jpeg" (change)="chooseScreens($event)"><button [disabled]="!screenshots.length || loading()" (click)="scanScreens()">Scan screenshots</button>@for(s of scans();track $index){<article><h3>{{s.name}}</h3>@if(s.error){<p>{{s.error}}</p>}@else{<p>{{s.warning}}</p><details><summary>Raw OCR text</summary><pre style="white-space:pre-wrap">{{s.text}}</pre></details><label>Type<select [(ngModel)]="s.kind" [disabled]="s.saved"><option value="">Choose type</option><option value="players">Player</option><option value="knights">Knight</option></select></label><label>Server<input [(ngModel)]="s.server" [disabled]="s.saved" placeholder="S-111"></label><label>Player / Owner<input [(ngModel)]="s.player" [disabled]="s.saved"></label>@if(s.kind==='knights'){<label>Knight<input [(ngModel)]="s.knight" [disabled]="s.saved"></label>}<label>Observation date (ISO with timezone)<input [(ngModel)]="s.date" [disabled]="s.saved"></label>@for(k of scanFields(s);track k){<label>{{metricLabel(k)}}<input [(ngModel)]="s.fields[k]" [disabled]="s.saved" placeholder="Integer, no suffix"></label>}<button class="primary" [disabled]="!s.kind || !s.server.trim() || !s.player.trim() || (s.kind==='knights' && !s.knight.trim()) || s.saved || loading()" (click)="saveScan(s)">{{s.saved?s.message:'Confirm and save'}}</button>}</article>}</article><article class="management"><h2>Local data import</h2><p>Upload observations for existing player or owned-knight UUIDs. Preview before committing. Maximum 5 MB and 5,000 rows.</p><label>Observation type<select [(ngModel)]="importKind" (ngModelChange)="importResult.set(null)"><option value="players">Players</option><option value="knights">Knights</option></select></label><input type="file" accept=".csv,.xlsx" (change)="chooseFile($event)"><div class="filters"><button [disabled]="!uploadFile || loading()" (click)="upload(false)">Validate file</button><button class="primary" [disabled]="!uploadFile || loading() || !importResult() || importResult().errors.length>0 || importResult().committed" (click)="upload(true)">Commit import</button></div>@if(importResult();as r){<p>{{r.valid}} valid rows · {{r.errors.length}} errors · {{r.committed?'Committed':'Preview only'}}</p><div class="import-preview">@for(e of r.errors;track e.row){<p>Row {{e.row}}: {{e.error}}</p>}</div>}<p>Local management must be enabled on the backend. See README for columns.</p></article><article class="management"><h2>Manage players and knights</h2><label>Player<select [(ngModel)]="managePlayer" (ngModelChange)="selectManagedPlayer()"><option value="">Create new player</option>@for(p of managePlayers();track p.player_id){<option [value]="p.player_id">{{p.name}} · {{p.server}}</option>}</select></label><label>Name<input [(ngModel)]="manageName"></label><label>Server<select [(ngModel)]="manageServer" (ngModelChange)="manageAlliance=''" ><option value="">Choose server</option>@for(s of servers();track s.server_id){<option [value]="s.server_id">{{s.name}}</option>}</select></label><label>Alliance<select [(ngModel)]="manageAlliance"><option value="">No alliance</option>@for(a of manageAlliances();track a.alliance_id){@if(a.server_id===manageServer){<option [value]="a.alliance_id">{{a.name}}</option>}}</select></label><button class="primary" [disabled]="!manageName.trim() || !manageServer || loading()" (click)="saveManagedPlayer()">Save player</button><label>Knight name<input [(ngModel)]="manageKnight"></label><button [disabled]="!managePlayer || !manageKnight.trim() || loading()" (click)="saveManagedKnight()">Assign knight</button><p>{{managementMessage()}}</p></article>}
+@if(page()==='My events'){
+@if(personalError()){<p class="error">{{personalError()}}</p>}
+@if(!account()){<article class="management"><h2>{{registering?'Create account':'Sign in'}}</h2>@if(registering){<label>Username<input [(ngModel)]="auth.username" autocomplete="username"></label>}<label>Email<input type="email" [(ngModel)]="auth.email" autocomplete="email"></label><label>Password (12+ characters)<input type="password" [(ngModel)]="auth.password" [attr.autocomplete]="registering?'new-password':'current-password'"></label><button (click)="authenticate()">{{registering?'Register':'Sign in'}}</button><button (click)="registering=!registering">{{registering?'Already registered?':'Create an account'}}</button></article>}
+@else{<section class="welcome"><div><small>PRIVATE DASHBOARD</small><h2>{{account().username}}</h2></div><button (click)="logout()">Sign out</button></section><h2>Game accounts · lifetime rewards</h2><div class="cards">@for(g of gameAccounts();track g){<article><button (click)="eventFilter=g;eventForm.game_account=g">{{g}}</button><p>{{inventory(g,'edicts')}} Edicts · {{inventory(g,'armor')}} Armor · {{inventory(g,'aura')}} Aura</p></article>}</div><div class="filters"><input [(ngModel)]="newGame" placeholder="New account name"><button [disabled]="!newGame.trim()" (click)="addGame()">Add account</button></div><div class="filters"><label>Account<select [(ngModel)]="eventFilter"><option value="">All accounts</option>@for(g of gameAccounts();track g){<option>{{g}}</option>}</select></label><label>Month<input type="month" [(ngModel)]="monthFilter"></label><button (click)="monthFilter=''">All months</button><label>Event<select [(ngModel)]="nameFilter"><option value="">All events</option>@for(n of catalogNames();track n){<option>{{n}}</option>}</select></label><label>Aura<select [(ngModel)]="auraFilter"><option value="">All aura</option>@for(a of auraTypes;track a){<option [value]="a">{{auraNames[a]}}</option>}</select></label></div><article><h2>Monthly comparison</h2><div class="filters"><label>Year<input type="number" min="2000" max="2100" [(ngModel)]="yearFilter"></label><label>Metric<select [(ngModel)]="chartMetric"><option>edicts</option><option>armor</option><option>aura</option></select></label></div><div class="month-chart">@for(m of monthly();track m.name){<div><strong>{{m.value}}</strong><div class="month-column"><i [style.height.%]="100*m.value/monthlyMax()"></i></div><small>{{m.name}}</small></div>}</div></article><div class="cards">@for(k of ['edicts','armor','aura'];track k){<article><small>{{k}}</small><h2>{{format(rewardSum(k))}}</h2></article>}<article><small>Events</small><h2>{{filteredEvents().length}}</h2></article></div><article><h2>Aura collection</h2>@for(a of auraTypes;track a){<p>{{auraNames[a]}} · {{auraSum(a)}}</p><div class="attribute-track"><div [style.background]="auraColors[a]" [style.width.%]="100*auraSum(a)/(rewardSum('aura')||1)"></div></div>}</article><article class="management"><h2>{{editId?'Edit event':'Add event'}}</h2><label>Game account<input [(ngModel)]="eventForm.game_account"></label><label>Event name<select [(ngModel)]="eventForm.event_name"><option value="">Other / legacy event</option>@for(n of catalogNames();track n){<option>{{n}}</option>}</select></label><label>Reward category<select [(ngModel)]="eventForm.event">@for(k of rewardKeys();track k){<option [value]="k">{{k}}</option>}</select></label><label>Placement<input type="number" min="1" [(ngModel)]="eventForm.placement"></label><label>Date<input type="date" [(ngModel)]="eventForm.date"></label>@if(rewardPreview();as r){@if(r.aura && !eventForm.event_name){<label>Aura type<select [(ngModel)]="eventForm.aura_type">@for(a of auraTypes;track a){<option [value]="a">{{auraNames[a]}}</option>}</select></label>}@if(eventForm.event_name){<p>Automatic aura: {{auraNames[catalog()[eventForm.event_name]]}}</p>}<p>+{{r.edicts}} Edicts · +{{r.armor}} Armor · +{{eventForm.event_name && catalog()[eventForm.event_name]==='None'?0:r.aura}} Aura</p>}@else{<p>No reward data for this placement.</p>}<button [disabled]="!rewardPreview() || eventSaving()" (click)="saveEvent()">Save event</button><p role="status">{{eventStatus()}}</p>@if(editId){<button (click)="editId=''">Cancel edit</button>}</article><h2>Event history</h2>@for(e of filteredEvents();track e.id){<article><strong>{{e.event_name || e.event}} · #{{e.placement}}</strong><p>{{e.date}} · {{e.game_account}} · {{e.edicts}} Edicts · {{e.armor}} Armor · {{e.aura}} {{auraNames[e.aura_type] || e.aura_type}}</p><button (click)="editEvent(e)">Edit</button> <button (click)="duplicateEvent(e)">Duplicate</button> <button (click)="deleteEvent(e)">Delete</button></article>}@empty{<p>No events recorded.</p>}}
+}
+@if(page()==='Vittori & Heirs'){<article class="management"><h2>Vittori buffs</h2><label>Level (1–50)<input type="number" min="1" max="50" [(ngModel)]="vittori"></label>@if(vittori>=1 && vittori<=50){<div class="cards"><article>Point cost<h2>{{format(vittoriCost())}}</h2></article><article>Attribute bonus<h2>{{vittoriCost()===null?'Unknown':format((vittoriCost()||0)*4)}}</h2></article><article>Decor multiplier<h2>×{{vittoriDecor()}}</h2></article><article>Heir growth<h2>{{vittoriHeir()}}%</h2></article></div>@for(a of [{n:'Strength',s:5},{n:'Intellect',s:8},{n:'Leadership',s:11},{n:'Charisma',s:14}];track a.n){<p>{{a.n}} +{{vittoriTalent(a.s)}}</p><div class="attribute-track"><div [style.width.%]="25*vittoriTalent(a.s)"></div></div>}}</article><article class="management"><h2>Heir power</h2><label>Intimacy<input type="number" min="0" [(ngModel)]="intimacy"></label><label>Vittori bonus (%)<input type="number" min="0" [(ngModel)]="heirPercent"></label><h2>{{format(heirPower(10))}} – {{format(heirPower(21.7))}}</h2><p>Original bot formula; output unit not verified.</p></article>}
+@if(page()==='Feedback'){<h2>Community feedback</h2>@if(personalError()){<p class="error">{{personalError()}}</p>}@if(account()){<article class="management"><label>Title<input maxlength="120" [(ngModel)]="feedbackTitle"></label><label>Feedback<textarea maxlength="2000" rows="5" [(ngModel)]="feedbackBody"></textarea></label><button [disabled]="!feedbackTitle.trim() || !feedbackBody.trim()" (click)="postFeedback()">Publish feedback</button></article>}@else{<button (click)="navigate('My events')">Sign in to post</button>}@for(f of feedback();track f.id){<article class="feedback-post"><h3>{{f.title}}</h3><small>{{f.author}} · {{f.date}}</small><p>{{f.body}}</p></article>}@empty{<p>No feedback yet.</p>}}@if(['Resources','My knights'].includes(page())){
+@if(!account()){<article><p>Sign in to manage your private records.</p><button (click)="navigate('My events')">Sign in</button></article>}
+@else{<div class="filters"><label>Game account<select [(ngModel)]="personalAccount" (ngModelChange)="resource='Edicts';selectResource()">@for(g of gameAccounts();track g){<option>{{g}}</option>}@if(!gameAccounts().includes('Main')){<option>Main</option>}</select></label></div><p role="status">{{personalStatus()}}</p>
+@if(page()==='Resources'){
+<div class="filters"><label>Resource<select [(ngModel)]="resource" (ngModelChange)="selectResource()">@for(n of resourceNames();track n){<option>{{n}}</option>}</select></label><input [(ngModel)]="customResource" placeholder="Custom resource"><button (click)="addResource()">Add resource</button></div>
+<div class="cards"><article><small>Current balance</small><h2>{{format(balance())}}</h2></article><article><small>Received</small><h2>{{format(total('income'))}}</h2></article><article><small>Spent</small><h2>{{format(total('expense'))}}</h2></article><article><small>Daily average</small><h2>{{dailyAverage() | number:'1.0-2'}}</h2></article></div>
+<article class="management"><h2>Add transaction</h2><label>Date<input type="date" [(ngModel)]="txDate"></label><label>Type<select [(ngModel)]="txType"><option value="income">Received</option><option value="expense">Spent</option></select></label><label>Amount<input type="number" min="1" [(ngModel)]="txAmount"></label><label>Source<input [(ngModel)]="txSource"></label><label>Optional note<input [(ngModel)]="txNote"></label><button class="primary" (click)="saveTransaction()">Save transaction</button></article>
+<article class="management"><h2>Inventory settings</h2><label>Opening balance (before tracked entries)<input type="number" [(ngModel)]="resourceOpening"></label><label>Savings goal<input type="number" [(ngModel)]="resourceGoal"></label><p>Goal remaining: {{format(resourceGoal-balance())}}</p><details><summary>Private resource notes</summary><textarea rows="5" [(ngModel)]="resourceNote" placeholder="Optional notes"></textarea></details><button (click)="saveResource()">Save settings</button></article>
+<article><h2>Resource analytics</h2><div class="cards">@for(p of [{name:'Day',n:1},{name:'Week',n:7},{name:'Month',n:30.4375},{name:'Year',n:365.25}];track p.name){<article><small>Average / {{p.name}}</small><h2>{{dailyAverage()*p.n | number:'1.0-2'}}</h2></article>}</div><label>Group by<select [(ngModel)]="period"><option value="day">Day</option><option value="week">Week (Monday)</option><option value="month">Month</option><option value="year">Year</option></select></label>@for(r of resourceStats();track r.name){<p>{{r.name}} · +{{format(r.income)}} / −{{format(r.expense)}}</p><div class="attribute-track"><div [style.width.%]="100*r.income/(total('income')||1)"></div></div>}@empty{<p>No transactions yet.</p>}</article>
+<article class="management"><h2>Monthly purchase planner</h2><label>Offer name<input [(ngModel)]="offerName"></label><label>Items per purchase<input type="number" min="1" [(ngModel)]="offerQty"></label><label>Currency<select [(ngModel)]="offerCurrency"><option>Gold</option><option>EUR</option></select></label><label>Price<input type="number" min="0" step="0.01" [(ngModel)]="offerPrice"></label><label>Monthly limit<input type="number" min="1" [(ngModel)]="offerLimit"></label><button (click)="saveOffer()">Add offer</button><p>Gold: {{potential('Gold')}} items / month · {{purchaseCost('Gold')}} Gold</p><p>Money: {{potential('EUR')}} items / month · €{{purchaseCost('EUR') | number:'1.2-2'}}</p><p>Annual purchase potential: {{12*(potential('Gold')+potential('EUR'))}} items</p>@for(o of offers();track o.id){<article><strong>{{o.payload.name}}</strong><p>{{o.payload.qty}} items · {{o.payload.price}} {{o.payload.currency}} · {{purchased(o)}} / {{o.payload.limit}} this month</p><button [disabled]="purchased(o)>=o.payload.limit" (click)="buyOffer(o)">Record purchase</button><button (click)="removePersonal(o)">Delete offer</button></article>}</article>
+<h2>Transaction history</h2>@for(r of transactions();track r.id){<article><strong>{{r.payload.date}} · {{r.payload.type==='income'?'+':'−'}}{{format(r.payload.amount)}}</strong><p>{{r.payload.source}} · {{r.payload.note}}</p>@if(r.kind!=='event'){<button (click)="removePersonal(r)">Delete</button>}</article>}
+}@else{<article class="management"><h2>Add personal knight</h2><label>Name<input [(ngModel)]="knightName"></label><label>Level<input type="number" [(ngModel)]="knightLevel"></label><label>Talents<input type="number" [(ngModel)]="knightTalents"></label><label>Strength<input type="number" [(ngModel)]="knightStrength"></label><label>Intellect<input type="number" [(ngModel)]="knightIntellect"></label><label>Leadership<input type="number" [(ngModel)]="knightLeadership"></label><label>Charisma<input type="number" [(ngModel)]="knightCharisma"></label><button (click)="savePersonalKnight()">Save knight</button></article><div class="cards">@for(k of records('knight');track k.id){<article><h2>{{k.payload.name}}</h2><p>Level {{k.payload.level}} · {{k.payload.talents}} talents</p>@for(a of ['strength','intellect','leadership','charisma'];track a){<p>{{a}} · {{format(k.payload[a])}}</p>}<button (click)="removePersonal(k)">Delete</button></article>}</div>}
+}}
+@if(page()==='Event stamina'){
+<article class="management"><h2>Event Stamina Planner</h2><div class="progression-grid"><label>Event duration<select [(ngModel)]="staminaDays">@for(d of [1,2,3];track d){<option [ngValue]="d">{{d}} day(s)</option>}</select></label><label>Bloodline<select [(ngModel)]="staminaBlood">@for(b of [0,1,2,3];track b){<option [ngValue]="b">{{b===0?'None':b}}</option>}</select></label><label><input type="checkbox" [(ngModel)]="staminaGold"> Include Gold stamina</label><label>Siege of the Undead: daily free stamina<input type="number" min="0" [(ngModel)]="staminaCustom" placeholder="Variable"></label></div><p>Total = (free stamina per day + bloodline + gold stamina) × days. Starting stamina is not added again.</p><div class="filters"><button [class.primary]="staminaView==='info'" (click)="staminaView='info'">Event information</button><button [class.primary]="staminaView==='total'" (click)="staminaView='total'">Total Stamina</button><input placeholder="Search events" [(ngModel)]="staminaQuery"><select [(ngModel)]="staminaSort"><option value="name">Event name</option><option value="free">Free stamina</option><option value="total">Total stamina</option></select></div></article>
+<div class="stamina-list">@for(e of staminaRows();track e.name){<article><h3>{{e.name}}</h3><div class="stamina-values"><span>Free / day <strong>{{staminaFree(e) ?? 'Variable'}}</strong></span>@if(staminaView==='info'){<span>Starting <strong>{{e.start}}</strong></span><span>Maximum <strong>{{e.max ?? 'Variable'}}</strong></span><span>Regeneration <strong>{{e.regen ?? 'Variable'}} / {{e.interval}} min</strong></span><span>Bloodline I / II / III <strong>{{e.blood.slice(1).join(' / ')}}</strong></span><span>Gold maximum <strong>{{e.pack*e.limit}}</strong></span>}@else{<span>Bloodline / day <strong>{{staminaBonus(e)}}</strong></span><span>Gold / day <strong>{{staminaPurchased(e)}}</strong></span><span>Free only ({{staminaDays}} days) <strong>{{staminaFree(e)===null?'Variable':(staminaFree(e) || 0)*staminaDays}}</strong></span><span class="stamina-total">Total Stamina <strong>{{staminaResult(e)===null?'Variable':(staminaResult(e) | number)}}</strong></span>}</div>@if(staminaGold && e.limit>0 && staminaView==='total'){<label>Gold purchases per day ({{e.pack}} stamina each, max {{e.limit}})<input type="number" min="0" [max]="e.limit" [ngModel]="staminaPacks[e.name] ?? e.limit" (ngModelChange)="staminaPacks[e.name]=$event"></label>}</article>}</div>
+<article class="management"><h2>Stamina regeneration timer</h2><label>Event<select [(ngModel)]="staminaSelected">@for(e of staminaEvents;track e.name;let i=$index){<option [ngValue]="i">{{e.name}}</option>}</select></label><label>Current stamina<input type="number" min="0" [(ngModel)]="staminaCurrent"></label><h3>{{staminaMinutes()===null?'Variable':staminaMinutes()+' minutes'}}</h3><p>Time until full, assuming a new regeneration interval starts now.</p></article>}
+@if(page()==='Knight equipment'){
+<article class="management"><h2>Equipment inventory</h2><p>Enter individual Badge, Weapon and Armor counts. One set contains one of each.</p>@for(t of equipmentTiers;track t;let i=$index){<h3>{{t}} · {{equipmentFactors[i] | number}} Novice equivalents</h3><div class="progression-grid">@for(n of ['Badge','Weapon','Armor'];track n;let j=$index){<label>{{n}}<input type="number" min="0" [(ngModel)]="equipmentStock[i][j]"></label>}</div>}<label>Target tier<select [(ngModel)]="equipmentTarget">@for(t of equipmentTiers;track t;let i=$index){<option [ngValue]="i">{{t}}</option>}</select></label><label>Target sets<input type="number" min="1" [(ngModel)]="equipmentQuantity"></label></article><div class="cards">@for(r of equipmentResult();track r.name){<article><h2>{{r.name}}</h2><p>Available: {{r.available | number}} Novice equivalents</p><p>Required: {{r.required | number}}</p><p>Missing: {{r.missing | number}}</p><p>Possible: {{r.possible | number}}</p>@if(r.ready){<h3>Remaining after crafting</h3>@for(n of r.remaining;track $index){<p>{{equipmentTiers[$index]}}: {{n | number}}</p>}}@else{<p>Not enough equipment.</p>}</article>}</div>}
+@if(page()==='Lover relations'){
+<article class="management"><h2>Ballroom & relation planner</h2><label>Charm<input type="number" min="0" [(ngModel)]="loverCharm"></label><label><input type="checkbox" [(ngModel)]="loverCompliment"> Compliments +10%</label><label><input type="checkbox" [(ngModel)]="loverBloodline"> Bloodline +10%</label><label>Decoration bonus (%)<input type="number" min="0" [(ngModel)]="loverDecor"></label><label>Free visits per day<input type="number" min="0" [(ngModel)]="loverDaily"></label><label>Saved points<input type="number" min="0" [(ngModel)]="loverSaved"></label><label>Full relations 3–6 still needed (0–4)<input type="number" min="0" max="4" [(ngModel)]="loverFour"></label><label>7th current level<input type="number" min="1" max="225" [(ngModel)]="loverSevenStart"></label><label>7th target level<input type="number" min="1" max="225" [(ngModel)]="loverSevenTarget"></label><label>Invitations already owned<input type="number" min="0" [(ngModel)]="loverInvites"></label><label>Target deadline (days)<input type="number" min="0" [(ngModel)]="loverDeadline"></label><p>Assumption: bonuses are additive per visit; one invitation equals one extra visit. Only full 3–6 relations are supported.</p></article>@if(loverResult();as r){<div class="cards"><article><small>Points per visit</small><h2>{{r.ball | number}}</h2><p>Daily: {{r.daily | number}}</p></article><article><small>Remaining points</small><h2>{{r.remaining | number}}</h2><p>3–6: {{r.four | number}} · 7th: {{r.seven | number}}</p><p>7th target buff: {{r.buff | number:'1.0-1'}}%</p></article><article><small>Days after owned invitations</small><h2>{{r.days | number}}</h2><p>Total visits / invitations without free visits: {{r.visits | number}}</p><p>Invitations needed alongside free visits by deadline: {{r.extra | number}}</p></article></div>}}
+@if(page()==='Alliance Chessboard'){
+<article><h2>Strategy planner</h2><p>Original map · browser-local strategy. Select an alliance and tap fields. Base mode assigns red bases; paint mode protects them.</p><div class="progression-grid">@for(t of chessTeams;track $index;let i=$index){<div><button [style.border-color]="t.color" [class.primary]="chessActive===i" (click)="chessActive=i">{{t.name}} · {{chessCount(i)}}</button><input aria-label="Alliance name" [(ngModel)]="t.name"><input aria-label="Alliance color" type="color" [(ngModel)]="t.color"></div>}</div><div class="filters"><select [(ngModel)]="chessMode"><option value="paint">Paint</option><option value="base">Assign base</option><option value="target">Target</option><option value="defend">Defend</option><option value="erase">Erase</option></select><label>Opacity<input type="range" min="0.1" max="0.8" step="0.05" [(ngModel)]="chessOpacity"></label><label>Zoom<input type="range" min="1" max="3" step="0.25" [(ngModel)]="chessZoom"></label><button (click)="chessUndo()">Undo</button><button (click)="chessSave()">Save map</button></div><p>{{chessStatus}}</p><div class="chess-scroll" (pointerup)="chessDown=false" (pointerleave)="chessDown=false"><svg viewBox="0 0 866 1002" [style.width.%]="chessZoom*100" style="display:block;height:auto;max-width:none;user-select:none"><image href="chessboard-original.png" width="866" height="1002"/>@for(c of chessCells;track c.id){<polygon [attr.points]="c.points" [attr.fill]="chessTeams[chessOwners[c.id]]?.color || 'transparent'" [attr.fill-opacity]="chessOpacity" [attr.stroke]="chessBases.includes(c.id)&&chessMode==='base'?'#fff':'transparent'" stroke-width="1" (pointerdown)="chessStart(c.id)" (pointerenter)="chessMove(c.id)" style="cursor:pointer"/>@if(chessMarks[c.id]){<text [attr.x]="c.x" [attr.y]="c.y+5" fill="white" stroke="#222" stroke-width=".5" font-size="18" text-anchor="middle" pointer-events="none">{{chessMarks[c.id]}}</text>}}</svg></div></article>}
+</main></div><aside class="francis-widget" aria-label="Francis Easter egg">
+<button class="francis-toggle" (click)="francisOpen.set(!francisOpen())" [attr.aria-expanded]="francisOpen()">🐟 Francis</button>
+@if(francisOpen()){
+<section class="francis-panel"><div class="francis-tools"><button (click)="francisSound.set(!francisSound())">{{francisSound()?'Sound on':'Sound off'}}</button><button (click)="francisOpen.set(false)" aria-label="Hide Francis">×</button></div>
+<p class="francis-speech" aria-live="polite">{{francisPhrase()}}</p>
+<button class="francis-character" [class.hit]="francisImpact()" [class.ko]="francisHp()===0" (click)="slapFrancis()" [disabled]="francisHp()===0" aria-label="Fish slap Francis">
+<svg viewBox="0 0 240 210" shape-rendering="crispEdges" aria-hidden="true"><ellipse cx="120" cy="188" rx="56" ry="8" fill="#17121e" opacity=".6"/><g class="pirate-body">
+<path d="M94 142H146V171H132V184H116V169H105V184H87V174H94Z" fill="#292431"/><path d="M87 177H105V187H80V181H87 M132 177H148V187H125V181H132" fill="#16151d"/><path d="M92 101H148V115H160V144H146V158H94V144H80V115H92Z" fill="#793a3e"/><path d="M108 101H132V143H108Z" fill="#e8d9b8"/><path d="M93 142H148V151H93Z" fill="#3e2929"/><rect x="114" y="140" width="14" height="13" fill="#e4b15e"/><rect x="118" y="144" width="6" height="5" fill="#49302b"/><path d="M78 124H91V146H76V138H71V128H78 M149 124H162V128H169V138H164V146H149Z" fill="#dca077"/><path d="M84 53H156V91H148V106H92V98H84Z" fill="#71452d"/><path d="M96 59H145V91H137V105H105V99H96Z" fill="#efb98b"/><path d="M88 52H151V65H139V72H131V62H111V74H96V83H88Z" fill="#75462c"/>
+@if(francisHp()===0){<path d="M103 76L113 86M113 76L103 86M128 76L138 86M138 76L128 86" stroke="#39262a" stroke-width="3"/>}@else{<path d="M104 77H113V86H104Z M129 77H138V86H129Z" fill="#fff1dc"/><path d="M108 78H113V85H108Z M129 78H134V85H129Z" fill="#392b2b"/><path [attr.d]="francisHp()>50?'M103 73H114V76H103 M127 72H138V75H127':'M103 70H108V73H114V76H103 M127 76H138V70H133V73H127'" fill="#5b3426"/>}
+<path d="M116 85H124V91H116Z" fill="#d58f68"/><path [attr.d]="francisHp()>60?'M110 93H131V97H126V100H115V97H110Z':'M111 97H116V93H127V97H132V100H111Z'" fill="#713b36"/><path d="M62 37H79V44H89V23H99V15H142V23H151V44H161V37H178V57H164V64H76V57H62Z" fill="#211d2c"/><path d="M62 37H79V44H89V49H151V44H161V37H178V42H166V49H155V55H85V49H74V42H62Z" fill="#cda25b"/><path d="M111 25H129V29H133V39H126V44H114V39H107V29H111Z" fill="#e8dfc9"/><path d="M112 31H117V36H112Z M123 31H128V36H123Z M118 39H122V44H118Z" fill="#211d2c"/></g>
+@if(francisImpact()){<g class="francis-fish"><path d="M130 78H139V71H162V75H174V65H186V91H174V81H162V85H139V81H130Z" fill="#7bafbc"/><path d="M139 78H162V85H139Z" fill="#c4d9d6"/><rect x="136" y="74" width="4" height="4" fill="#252e3d"/><path d="M143 59L153 47 M155 66L170 60" stroke="#f5d57a" stroke-width="4"/></g>}
+@if(francisHp()===0){<g class="francis-stars" fill="#f5d57a">@for(x of [85,120,155];track x){<path [attr.transform]="'translate('+x+',45)'" d="M0 -9L3 -3L10 0L3 3L0 10L-3 3L-10 0L-3 -3Z"/>}</g>}
+</svg></button><div class="francis-banner">Francis</div><div class="francis-health">HP {{francisHp()}} / 100</div><div class="francis-track"><div [style.width.%]="francisHp()" [class.low]="francisHp()<=30"></div></div>
+@if(francisHp()===0){<p>K.O. · Revives in 10 seconds</p><button (click)="reviveFrancis()">Revive Francis</button>}@else{<button (click)="slapFrancis()">🐟 Fish Slap</button>}
+<p>Fish slaps: {{francisHits()}} · K.O.s: {{francisKos()}}</p><details><summary>Achievements</summary>@for(a of francisAchievements();track a.name){<p>{{a.ok?'✓':'🔒'}} {{a.name}}</p>}</details></section>}
+</aside></div>
